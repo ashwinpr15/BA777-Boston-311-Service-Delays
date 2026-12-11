@@ -8,7 +8,7 @@
 | --- | --- |
 | Overdue and open | The request was still open past its City target date on September 18, 2026. |
 | On-time rate | The share of requests with a target date that closed by that date. |
-| Closed within 30 days | The share of all requests with a recorded closure within 30 days of opening. This gives both years the same follow-up window. |
+| Closed within 30 days | Among requests whose full 30-day window had passed, the share with a recorded closure within 30 days of opening. This gives both years the same follow-up window. |
 | Median time to close | The median elapsed time among requests with a valid recorded closure. |
 
 ## What we would check first
