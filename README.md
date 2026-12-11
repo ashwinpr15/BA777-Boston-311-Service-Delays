@@ -16,7 +16,7 @@ The increase began with **June 2024 openings** and came mainly from Parking Enfo
 
 Figures compare requests opened in 2023 and 2024. Open status comes from the September 18, 2026 snapshot.
 
-## 📍 Explore the dashboards
+## Explore the dashboards
 
 | [See when the backlog grew](https://public.tableau.com/app/profile/ashwin.pillanda.ravindra/viz/B08-Boston-311-Final/Page1-Backlog) | [Compare Boston neighborhoods](https://public.tableau.com/app/profile/ashwin.pillanda.ravindra/viz/B08-Boston-311-Final/Page2-Neighborhoods) |
 | --- | --- |
