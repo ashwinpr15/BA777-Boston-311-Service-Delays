@@ -10,6 +10,5 @@ The site includes interactive charts, the audit planner, both Tableau dashboards
 | [notebook.html](notebook.html) | Report in a browser-friendly format |
 | [assets](assets/) | Styles, chart data, SQL examples, and images |
 | [dashboards](dashboards/) | Tableau screenshots |
-| [PROMPTS.md](PROMPTS.md) | Front-end prompts and AI-use notes |
 
 To preview the site, run `python -m http.server 8000 --directory website` from the repository root and open [localhost:8000](http://localhost:8000). Tableau embeds load over the internet.

@@ -34,7 +34,7 @@ Pick a sample size to see how many June–December records to review from each o
 | [Final notebook](B08-Patterns-in-Boston-311-Service-Delays.ipynb) · [Read online](https://b08-boston-311-delays.vercel.app/notebook.html) | BigQuery SQL, charts, saved results, and sources |
 | [Analysis notes](docs/analysis-notes.md) | Metric definitions, an audit planner preview, and the ER diagram |
 | [Presentation](presentation/) · [Tableau workbook](tableau/) | Final slides and the packaged dashboard |
-| [Website source](website/) · [Summary data](data/) · [Front-end prompts](website/PROMPTS.md) | Site files, chart data, and AI-use notes |
+| [Website source](website/) · [Summary data](data/) | Site files and chart data |
 
 ## Data and team
 
