@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.vercel/
+.openai/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+Thumbs.db

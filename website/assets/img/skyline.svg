@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Boston skyline: Old North Church, the State House dome, Custom House Tower, the Prudential and Hancock towers, and the Zakim Bridge over the water">
+  <!-- far layer -->
+  <g fill="#c9d3da">
+    <rect x="470" y="120" width="36" height="90"/>
+    <rect x="512" y="104" width="28" height="106"/>
+    <rect x="700" y="96" width="30" height="114"/>
+    <rect x="736" y="112" width="40" height="98"/>
+    <rect x="1010" y="118" width="34" height="92"/>
+    <rect x="1050" y="132" width="44" height="78"/>
+    <rect x="1100" y="124" width="26" height="86"/>
+  </g>
+
+  <!-- Back Bay rowhouses (brick) -->
+  <g fill="#b5472e">
+    <path d="M0 168h38v42H0z"/>
+    <path d="M40 160h34l3 4v46H40z"/>
+    <path d="M79 166h36v44H79z"/>
+    <path d="M117 156h30l4 5v49h-34z"/>
+    <path d="M153 164h38v46h-38z"/>
+    <path d="M193 158h32v52h-32z"/>
+  </g>
+  <g fill="#8f3522">
+    <path d="M0 164h38v4H0zM40 156h37v4H40zM79 162h36v4H79zM117 152h34v4h-34zM153 160h38v4h-38zM193 154h32v4h-32z"/>
+  </g>
+  <g fill="#f3e9dc" opacity=".75">
+    <path d="M7 176h6v8H7zM20 176h6v8h-6zM7 192h6v8H7zM20 192h6v8h-6z"/>
+    <path d="M47 170h6v8h-6zM61 170h6v8h-6zM47 186h6v8h-6zM61 186h6v8h-6z"/>
+    <path d="M86 174h6v8h-6zM101 174h6v8h-6zM86 190h6v8h-6zM101 190h6v8h-6z"/>
+    <path d="M124 166h6v8h-6zM137 166h6v8h-6zM124 182h6v8h-6zM137 182h6v8h-6z"/>
+    <path d="M160 172h6v8h-6zM176 172h6v8h-6zM160 188h6v8h-6zM176 188h6v8h-6z"/>
+    <path d="M200 168h6v8h-6zM213 168h6v8h-6zM200 184h6v8h-6zM213 184h6v8h-6z"/>
+  </g>
+
+  <!-- Old North Church -->
+  <g fill="#16324f">
+    <path d="M238 150h34v60h-34z"/>
+    <path d="M242 122h26v28h-26z"/>
+    <path d="M246 102h18v20h-18z"/>
+    <path d="M249 90h12v12h-12z"/>
+    <path d="M255 46l6 44h-12z"/>
+    <path d="M254.2 40h1.6v8h-1.6z"/>
+  </g>
+  <path d="M251 132a4 5 0 0 1 8 0v8h-8z" fill="#f3e9dc" opacity=".8"/>
+
+  <!-- State House -->
+  <g fill="#16324f">
+    <path d="M300 176h128v34H300z"/>
+    <path d="M318 160h92v16h-92z"/>
+    <path d="M330 150l34-12 34 12z"/>
+    <path d="M343 134h42v6h-42z"/>
+  </g>
+  <g fill="#f3e9dc" opacity=".7">
+    <path d="M326 166h4v10h-4zM338 166h4v10h-4zM350 166h4v10h-4zM374 166h4v10h-4zM386 166h4v10h-4zM398 166h4v10h-4z"/>
+    <path d="M308 184h8v10h-8zM324 184h8v10h-8zM396 184h8v10h-8zM412 184h8v10h-8z"/>
+  </g>
+  <path d="M346 134a18 18 0 0 1 36 0z" fill="#c39a3e"/>
+  <path d="M361 112h6v10h-6z" fill="#c39a3e"/>
+  <path d="M359 122h10v4h-10z" fill="#16324f"/>
+  <circle cx="364" cy="110" r="3" fill="#c39a3e"/>
+
+  <!-- mid-rise filler -->
+  <g fill="#2b4a66">
+    <path d="M436 140h30v70h-30z"/>
+    <path d="M540 126h38v84h-38z"/>
+    <path d="M782 130h32v80h-32z"/>
+  </g>
+
+  <!-- Custom House Tower -->
+  <g fill="#16324f">
+    <path d="M582 162h72v48h-72z"/>
+    <path d="M600 74h36v88h-36z"/>
+    <path d="M596 70h44v6h-44z"/>
+    <path d="M603 70l15-22 15 22z"/>
+    <path d="M617.2 30h1.6v20h-1.6z"/>
+  </g>
+  <circle cx="618" cy="88" r="9" fill="#f3e9dc"/>
+  <path d="M618 82v6l4 3" stroke="#16324f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <g fill="#f3e9dc" opacity=".55">
+    <path d="M606 104h4v50h-4zM616 104h4v50h-4zM626 104h4v50h-4z"/>
+  </g>
+
+  <!-- Financial District towers -->
+  <g fill="#1f3f5e">
+    <path d="M664 92h40v118h-40z"/>
+    <path d="M708 64h34l6 8v138h-40z"/>
+    <path d="M752 104h28v106h-28z"/>
+  </g>
+  <g fill="#3a5c7c">
+    <path d="M716 80h3v120h-3zM728 80h3v120h-3zM740 80h3v120h-3z"/>
+  </g>
+
+  <!-- Prudential Tower -->
+  <g fill="#16324f">
+    <path d="M846 48h52v162h-52z"/>
+    <path d="M842 40h60v10h-60z"/>
+    <path d="M868 6h3v34h-3z"/>
+    <path d="M876 16h2v24h-2z"/>
+  </g>
+  <g stroke="#3a5c7c" stroke-width="1.4">
+    <path d="M852 62H892M852 74H892M852 86H892M852 98H892M852 110H892M852 122H892M852 134H892M852 146H892M852 158H892M852 170H892M852 182H892M852 194H892"/>
+  </g>
+
+  <!-- Hancock Tower -->
+  <path d="M918 22h44v188h-44z" fill="#24679a"/>
+  <path d="M918 22h44v188h-44z" fill="url(#glass)"/>
+  <path d="M938 22h3v188h-3z" fill="#16324f" opacity=".55"/>
+
+  <!-- lower blocks toward the harbor -->
+  <g fill="#2b4a66">
+    <path d="M976 150h40v60h-40z"/>
+    <path d="M1020 136h26v74h-26z"/>
+    <path d="M1132 152h36v58h-36z"/>
+  </g>
+
+  <!-- Zakim Bridge -->
+  <g stroke="#16324f" stroke-linecap="round" fill="none">
+    <path d="M1186 200L1222 62L1258 200" stroke-width="5"/>
+    <path d="M1346 200L1382 70L1418 200" stroke-width="5"/>
+    <path d="M1150 200H1440" stroke-width="5"/>
+  </g>
+  <g stroke="#16324f" stroke-width="1" opacity=".75">
+    <path d="M1222 66L1160 199M1222 72L1172 199M1222 78L1184 199M1222 84L1196 199M1222 90L1208 199"/>
+    <path d="M1222 66L1284 199M1222 72L1272 199M1222 78L1260 199M1222 84L1248 199M1222 90L1236 199"/>
+    <path d="M1382 74L1320 199M1382 80L1332 199M1382 86L1344 199M1382 92L1356 199M1382 98L1368 199"/>
+    <path d="M1382 74L1440 194M1382 80L1432 199M1382 86L1420 199M1382 92L1408 199M1382 98L1396 199"/>
+  </g>
+
+  <!-- shore and water -->
+  <path d="M0 210h1440v40H0z" fill="#d7e3ea"/>
+  <path d="M0 210h1440" stroke="#16324f" stroke-width="2"/>
+  <g stroke="#a9c0cf" stroke-width="2" stroke-linecap="round">
+    <path d="M40 222h60M180 230h90M330 220h40M470 228h110M640 221h50M760 232h80M900 223h120M1080 230h60M1190 222h90M1330 231h70"/>
+    <path d="M90 240h40M260 242h70M560 241h40M700 243h90M980 240h50M1240 242h60"/>
+  </g>
+  <g stroke="#b5472e" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M10 220h22M120 226h18M206 219h14"/>
+  </g>
+  <!-- a sailboat on the Charles -->
+  <path d="M514 234l0-26l16 26z" fill="#fffdf8" stroke="#16324f" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M513 207.5h2v3h-2z" fill="#b5472e"/>
+  <path d="M506 235h30l-4 5h-22z" fill="#16324f"/>
+
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b2236" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+</svg>

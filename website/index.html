@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boston 311 Service Delays, 2023–2024 · BA777 Team B08</title>
+<meta name="description" content="Where Boston 311 requests stalled in 2023 and 2024: an interactive look at Transportation's overdue backlog, Parking Enforcement by neighborhood, and citywide demand. BA777 Team B08.">
+<meta property="og:title" content="Boston 311 Service Delays, 2023–2024">
+<meta property="og:description" content="Transportation's overdue backlog rose from 1,170 to 15,870, starting with June 2024 openings. Team B08, BA777.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261210d">
+<script defer src="assets/js/config.js?v=20261210d"></script>
+<script defer src="assets/js/data.js?v=20261210d"></script>
+<script defer src="assets/js/sql.js?v=20261210d"></script>
+<script defer src="assets/js/app.js?v=20261210d"></script>
+</head>
+<body>
+<a class="skip" href="#brief">Skip to the summary</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Boston 311 Service Delays, home">
+      <span class="brand-mark" aria-hidden="true">B08</span>
+      <span class="brand-text"><strong>Boston 311 Service Delays</strong><span>BA777 · Team B08 · 2023–2024</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <a href="#brief">Summary</a>
+      <a href="#backlog">Backlog</a>
+      <a href="#neighborhoods">Neighborhoods</a>
+      <a href="#demand">Demand</a>
+      <a href="#planner">Planner</a>
+      <a href="#dashboards">Tableau</a>
+      <a href="#notebook">Methods</a>
+      <a class="nav-nb" href="notebook.html">Notebook</a>
+      <button type="button" class="nav-search" aria-haspopup="dialog" aria-controls="cmdk">Search the page</button>
+    </nav>
+    <button class="cmdk-pill" type="button" id="cmdk-open" aria-haspopup="dialog" aria-controls="cmdk" aria-keyshortcuts="Control+K Meta+K" aria-label="Search the page">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="cmdk-word">Search</span><kbd class="cmdk-kbd">⌘K</kbd>
+    </button>
+    <a class="btn solid header-cta" href="notebook.html">Notebook</a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="kicker">Boston 311 requests opened in 2023 and 2024 · status as of Sept. 18, 2026</p>
+      <h1 id="hero-title">Transportation’s overdue backlog rose from 1,170 to 15,870, starting with <em>June 2024</em> openings</h1>
+      <p class="dek">Boston opened almost the same number of 311 requests in both years: 307,791 in 2023 and 306,755 in 2024. What changed was how many stayed open past their target date, and nearly all of that came from one request type, Parking Enforcement.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="#backlog">See where it grew</a>
+        <a class="btn" href="#dashboards">Tableau dashboards</a>
+      </div>
+    </div>
+    <div class="skyline"><img src="assets/img/skyline.svg" alt="Drawing of the Boston skyline from the Old North Church and State House to the Prudential, Hancock and Zakim Bridge"></div>
+  </section>
+
+  <section class="bento-band" aria-label="Headline numbers">
+    <div class="wrap">
+      <div class="bento">
+        <article class="bento-card big">
+          <div class="bento-top"><h2 class="kpi-label">Transportation overdue open <button type="button" class="info" data-def="overdue" aria-label="How overdue open is counted">?</button></h2><span class="delta bad">+14,700</span></div>
+          <div class="kpi-value"><span class="from" data-count="1170">1,170</span><span class="arrow" aria-hidden="true">→</span><span data-count="15870">15,870</span></div>
+          <p class="kpi-note">Still open past the target date, 2023 vs. 2024 openings. The jump starts with June.</p>
+          <div class="spark" id="spark-months" aria-hidden="true"></div>
+        </article>
+        <article class="bento-card">
+          <div class="bento-top"><h2 class="kpi-label">On-time rate <button type="button" class="info" data-def="ontime" aria-label="How the on-time rate is counted">?</button></h2><span class="delta bad">−15.3 pts</span></div>
+          <div class="kpi-value"><span class="from" data-count="64.2" data-dec="1" data-suffix="%">64.2%</span><span class="arrow" aria-hidden="true">→</span><span data-count="48.9" data-dec="1" data-suffix="%">48.9%</span></div>
+          <p class="kpi-note">Transportation requests with a target, closed by it</p>
+          <div class="minibars" id="mini-ontime" aria-hidden="true"></div>
+        </article>
+        <article class="bento-card">
+          <div class="bento-top"><h2 class="kpi-label">Parking Enforcement</h2><span class="delta bad">101.4% of the rise</span></div>
+          <div class="kpi-value"><span data-count="14909" data-prefix="+">+14,909</span></div>
+          <p class="kpi-note">Overdue open records added. Every other Transportation type together fell by 209.</p>
+          <div class="minibars" id="mini-parking" aria-hidden="true"></div>
+        </article>
+        <article class="bento-card wide">
+          <div class="bento-top"><h2 class="kpi-label">Parking closed within 30 days <button type="button" class="info" data-def="thirty" aria-label="How the 30-day closure share is counted">?</button></h2><span class="delta bad">−19.9 pts</span></div>
+          <div class="kpi-value"><span class="from" data-count="96.0" data-dec="1" data-suffix="%">96.0%</span><span class="arrow" aria-hidden="true">→</span><span data-count="76.0" data-dec="1" data-suffix="%">76.0%</span></div>
+          <p class="kpi-note">Same 30-day window for both years: 54,354 of 56,624 (95.99%), then 47,890 of 62,973 (76.05%)</p>
+          <div class="minibars" id="mini-thirty" aria-hidden="true"></div>
+        </article>
+      </div>
+      <p class="stamp">614,546 requests · City of Boston 311 data, snapshot of September 18, 2026 · NOAA weather from Boston Logan <button type="button" class="sqlbtn on-dark" data-sql="kpi" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator behind these headline numbers"><span aria-hidden="true">&lt;/&gt;</span> SQL</button></p>
+    </div>
+  </section>
+
+  <!-- summary -->
+  <section class="section" id="brief" aria-labelledby="brief-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">The short version</p><h2 id="brief-title">What we found</h2></div>
+      </div>
+      <div class="brief">
+        <div class="brief-text">
+          <p>Boston 311 is how residents ask the City to fix everyday problems like illegal parking, potholes, missed trash pickups, and broken streetlights. The City gets more than 300,000 of these requests a year, and when they sit open, residents notice. We looked at 614,546 requests opened in 2023 and 2024, using the City’s September 18, 2026 data snapshot along with daily weather from Boston Logan Airport, to find where delays grew and what managers should check first.</p>
+          <p>Request volume was nearly unchanged citywide, but Transportation’s on-time rate fell from 64.2% to 48.9% among cases with a target. The 2024 group had 14,700 more overdue open Transportation records. Parking Enforcement added 14,909, while the count across other Transportation services fell by 209. The share of parking cases with a recorded closure within 30 days also fell, from 96.0% to 76.0%.</p>
+          <p>We recommend checking parking records opened from June through December 2024 against field logs, starting with June, when the increase began. Hyde Park and West Roxbury stand out for long closure times and high overdue shares, and the South Boston area had the most overdue cases among the neighborhoods we compared. Hot days and seasonal peaks did not raise demand the same way in both years, so they don’t justify a staffing change on their own. Confirm which jobs are still open in the field before moving crews.</p>
+        </div>
+        <ol class="trail" aria-label="Our seven questions">
+          <li><span class="stop" aria-hidden="true">1</span><a href="#q1"><div class="q">Did Parking Enforcement account for more than half of the overdue increase?</div><div class="a"><span class="verdict yes">Yes</span>14,909 of a net 14,700 (101.4%)</div></a></li>
+          <li><span class="stop" aria-hidden="true">2</span><a href="#q2"><div class="q">Was the increase concentrated in a few opening months?</div><div class="a"><span class="verdict no">No</span>July and November add only 40.1%</div></a></li>
+          <li><span class="stop" aria-hidden="true">3</span><a href="#q3"><div class="q">Does the gap remain when both years get exactly 30 days to close?</div><div class="a"><span class="verdict yes">Yes</span>Parking fell from 96.0% to 76.0%</div></a></li>
+          <li><span class="stop" aria-hidden="true">4</span><a href="#q4"><div class="q">Do median closure times differ by at least a day across neighborhoods, in both channels?</div><div class="a"><span class="verdict yes">Yes</span>9.13 to 70.77 hours (public, 2024)</div></a></li>
+          <li><span class="stop" aria-hidden="true">5</span><a href="#q5"><div class="q">Are the three slowest areas also the three most overdue?</div><div class="a"><span class="verdict part">Only two</span>Hyde Park and West Roxbury</div></a></li>
+          <li><span class="stop" aria-hidden="true">6</span><a href="#q6"><div class="q">Did public requests peak in August or September both years?</div><div class="a"><span class="verdict no">No</span>August 2023, then April 2024</div></a></li>
+          <li><span class="stop" aria-hidden="true">7</span><a href="#q7"><div class="q">Was demand on hot days at least 5% higher in both years?</div><div class="a"><span class="verdict no">No</span>+6.6% in 2023, +0.9% in 2024</div></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="explorer">
+  <div class="dock" role="region" aria-label="Quick views">
+    <div class="wrap dock-inner">
+      <span class="dock-label">Quick views</span>
+      <div class="presets">
+        <button type="button" data-preset="surge">June–Dec 2024 surge</button>
+        <button type="button" data-preset="slow">Hyde Park &amp; West Roxbury</button>
+        <button type="button" data-preset="volume">South Boston volume</button>
+        <button type="button" data-preset="reset">Reset all</button>
+      </div>
+      <div class="chips" id="active-chips"></div>
+      <div class="dock-tools">
+        <button type="button" class="dock-btn" id="copy-link" title="Copy a link that opens this exact view"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 013.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 01-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="lbl">Copy view link</span></button>
+        <button type="button" class="dock-btn" id="present-toggle" aria-pressed="false" aria-keyshortcuts="P" title="Presenter mode (P)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11.5v2.5M5 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="lbl">Present</span> <kbd>P</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- backlog -->
+  <section class="section alt" id="backlog" aria-labelledby="backlog-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Questions 1–3 · Dashboard page 1</p><h2 id="backlog-title">Where the backlog grew</h2></div>
+        <div class="lead"><p>Transportation Department requests, grouped by the year they were opened, with their status on September 18, 2026. Pick a request type to filter this section, or click one in the list.</p></div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Backlog filters">
+        <label class="field">Request type <select id="type-select"></select></label>
+        <p class="scope">Filters the charts below. With no type picked, the monthly requests chart shows all departments, as the dashboard does. “Overdue open” means still open after the City’s target date.</p>
+        <button type="button" class="btn sm csvbtn" data-csv="backlog">Download CSV</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="v8-card">
+          <button type="button" class="sqlbtn" data-sql="backlog" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Change in overdue open requests by month opened</h3>
+          <p class="sub" id="v8-sub">2024 minus 2023</p>
+          <div class="chart" id="v8"></div>
+          <div class="readout" id="v8-readout" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <button type="button" class="sqlbtn" data-sql="backlog" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Change by request type</h3>
+          <p class="sub" id="v2-sub">The five largest increases among Transportation types, as on the dashboard. Click a type to filter.</p>
+          <div class="rank-list"><div class="rank" id="v2"></div></div>
+          <button class="textbtn" id="v2-more" type="button"></button>
+          <div class="readout" id="v2-readout" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 even">
+        <div class="card">
+          <button type="button" class="sqlbtn" data-sql="backlog" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Outcome of requests with a target</h3>
+          <p class="sub" id="v3-sub">Share of requests with a City target date, by year opened</p>
+          <div id="v3"></div>
+          <div class="legend" id="v3-legend"></div>
+          <div class="readout" id="v3-readout" aria-live="polite"></div>
+        </div>
+        <div class="card" id="v1-card">
+          <button type="button" class="sqlbtn" data-sql="backlog" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Monthly requests opened</h3>
+          <p class="sub" id="v1-sub">Count by month opened</p>
+          <div class="chart" id="v1"></div>
+          <div class="legend"><span><i class="line" style="--c:#24679a"></i>2023</span><span><i class="line" style="--c:#b5472e"></i>2024</span></div>
+          <div class="readout" id="v1-readout" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <details class="table-view">
+        <summary>Monthly numbers for the selected request type</summary>
+        <div class="scroll" id="month-table"></div>
+      </details>
+
+      <div class="answers">
+        <div class="answer v-yes" id="q1"><h3>Q1 · Did parking account for more than half?</h3><p><strong>Yes.</strong> Transportation went from 1,170 to 15,870 overdue open records. Parking added 14,909 while every other Transportation type combined fell by 209, so parking is 101.4% of the net increase of 14,700.</p></div>
+        <div class="answer v-no" id="q2"><h3>Q2 · Was it concentrated in a few months?</h3><p><strong>No.</strong> July and November had the largest single-month increases, but together they added only 5,902 of the 14,700 (40.1%). January through May barely moved. Every month from June to December rose by at least 905.</p></div>
+        <div class="answer v-yes" id="q3-short"><h3>Q3 · Does the gap remain with the same 30 days?</h3><p><strong>Yes.</strong> Parking fell from 96.0% to 76.0% closed within 30 days, so the extra year 2023 cases had to close does not explain the gap. See the comparison below.</p></div>
+      </div>
+
+      <div class="card" id="q3" style="margin-top:28px">
+        <button type="button" class="sqlbtn" data-sql="thirty" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+        <h3>Q3 · Recorded closure within 30 days of opening</h3>
+        <p class="sub">Older requests had an extra year to close by the snapshot date, so we gave both years the same 30 days. Every request has a full window. Not affected by the filter above.</p>
+        <div class="chart" id="thirty"></div>
+        <div class="legend"><span><i class="dot" style="--c:#24679a"></i>2023</span><span><i class="dot" style="--c:#b5472e"></i>2024</span></div>
+        <p class="note">Transportation recorded a closure within 30 days for 67,071 of 75,314 requests in 2023 and 59,082 of 81,447 in 2024. Every window ended by January 2025, before the City began moving 311 to a new system in October 2025. The records can’t tell us how much work crews actually finished.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- neighborhoods -->
+  <section class="section" id="neighborhoods" aria-labelledby="hood-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Questions 4–5 · Dashboard page 2</p><h2 id="hood-title">Which neighborhoods to check first</h2></div>
+        <div class="lead"><p>Transportation Parking Enforcement requests in the 17 areas that meet our size rule: at least 100 requests, 100 with a target date, and 30 timed closures. Areas labeled Unknown or citywide “Boston,” and the small Chestnut Hill group, are left out of the rankings.</p></div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Neighborhood filters">
+        <label class="field">Year opened <select id="year-select"><option value="2024">2024</option><option value="2023">2023</option></select></label>
+        <label class="field">Channel <select id="channel-select"><option value="All">All channels</option><option value="Public">Public</option><option value="Staff">Staff</option></select></label>
+        <p class="scope">The channel filter applies to the tile map, bubble and on-time charts. The public vs. staff chart always shows both. Public: Citizens Connect App, calls, self service. Staff: employee-generated and City Worker App.</p>
+        <button type="button" class="btn sm csvbtn" data-csv="areas">Download CSV</button>
+      </div>
+
+      <div class="card carto-card" id="carto-card">
+        <button type="button" class="sqlbtn" data-sql="hoods" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for the tile map"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+        <div class="carto-head">
+          <div><h3>The 17 areas on one map</h3><p class="sub" id="carto-sub">Parking Enforcement requests. Darker tiles are worse. Hover for counts, click a tile to look it up below.</p></div>
+          <div class="seg metric-seg" id="metric-seg" role="group" aria-label="Color the map by">
+            <button type="button" data-metric="share" aria-pressed="true">Overdue share <span class="long">(%)</span></button>
+            <button type="button" data-metric="hours" aria-pressed="false">Median hours</button>
+            <button type="button" data-metric="count" aria-pressed="false">Overdue <span class="long">volume (count)</span><span class="short">count</span></button>
+          </div>
+        </div>
+        <div class="carto-body">
+          <div class="chart carto" id="carto" role="group" aria-label="Tile map of the 17 areas. Use the arrow keys to move between areas and Enter to look one up."></div>
+          <div class="carto-side" id="carto-side"></div>
+        </div>
+        <p class="note">Tile map, not to scale: each square is one area, placed about where it sits in Boston. Colors run from the lowest to the highest of the 17 areas in this view. ◆ = fewer than 300 timed closures.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <button type="button" class="sqlbtn" data-sql="hoods" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Slow closures vs. overdue share, by area</h3>
+          <p class="sub">Each bubble is an area; size = overdue open requests; grey lines = average of the 17 areas. Hover for counts; ◆ = fewer than 300 timed closures.</p>
+          <div class="chart" id="v9"></div>
+          <div class="legend"><span><i class="dot" style="--c:#b5472e"></i>Hyde Park and West Roxbury</span><span><i class="dot" style="--c:#85919d"></i>Other areas</span></div>
+        </div>
+        <div class="card">
+          <h3>Look up an area</h3>
+          <p class="sub" id="inspect-sub"></p>
+          <div class="inspect" id="inspect"></div>
+        </div>
+      </div>
+
+      <div class="grid-2 even">
+        <div class="card">
+          <button type="button" class="sqlbtn" data-sql="hoods" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>On-time rate among requests with a target</h3>
+          <p class="sub">Denominator: requests with a target. Default view (2024, all channels): South Boston leads at 61.8%. ◆ = fewer than 300 timed closures.</p>
+          <div class="chart" id="v6"></div>
+        </div>
+        <div class="card">
+          <button type="button" class="sqlbtn" data-sql="hoods" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Median hours to close, public vs. staff</h3>
+          <p class="sub">Recorded closures only. ◆ = thin group, fewer than 300 timed closures <button type="button" class="info" data-def="thin" aria-label="What a thin group is">?</button></p>
+          <div class="chart" id="v7"></div>
+          <div class="legend"><span><i class="dot" style="--c:#24679a"></i>Public</span><span><i class="dot" style="--c:#b88a1e"></i>Staff</span></div>
+        </div>
+      </div>
+
+      <details class="table-view">
+        <summary>All 17 areas as a table</summary>
+        <div class="scroll" id="area-table"></div>
+      </details>
+
+      <div class="answers two">
+        <div class="answer v-yes" id="q4"><h3>Q4 · Do closure times differ by a day or more in both channels?</h3><p><strong>Yes.</strong> In 2024 the public median ran from 9.13 hours in the South Boston area to 70.77 hours in Hyde Park. Staff reports ran from 7.73 hours (South Boston area) to 74.24 hours (West Roxbury). The spread was more than a day in 2023 too. These medians only count requests with a recorded closure.</p></div>
+        <div class="answer v-part" id="q5"><h3>Q5 · Are the slowest areas also the most overdue?</h3><p><strong>Only two overlap.</strong> Hyde Park (339 overdue of 1,107 targeted, 30.62%) and West Roxbury (283 of 927, 30.53%) are top three on both lists. Jamaica Plain is third for closure time and Roslindale third for overdue share. The South Boston area has the lowest share, 18.03%, but the most overdue records: 2,212 of 12,271.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- demand -->
+  <section class="section alt" id="demand" aria-labelledby="demand-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Questions 6–7 · Citywide, all departments</p><h2 id="demand-title">Is it just more requests?</h2></div>
+        <div class="lead"><p>A backlog can come from more incoming requests, from when the work gets done, or from how staff close records. Intake was almost flat, so these two checks ask whether the timing of demand gives a reason to change staffing. On their own, they can’t explain why Transportation cases stayed open.</p></div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Demand filters">
+        <label class="field">Channel <select id="source-select"><option value="All">All channels</option><option value="Public">Public</option><option value="Staff">Staff</option></select></label>
+        <div class="field">Show <span class="seg" id="unit-seg"><button type="button" data-unit="day" aria-pressed="true">Per day</button><button type="button" data-unit="month" aria-pressed="false">Per month</button></span></div>
+        <p class="scope">Per day divides each month by its number of days, including February 29, 2024.</p>
+        <button type="button" class="btn sm csvbtn" data-csv="demand">Download CSV</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="q6">
+          <button type="button" class="sqlbtn" data-sql="demand" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3 id="demand-chart-title">Requests opened per day, by month</h3>
+          <p class="sub">Rings mark each year’s peak month.</p>
+          <div class="chart" id="demand-chart"></div>
+          <div class="legend"><span><i class="line" style="--c:#24679a"></i>2023</span><span><i class="line" style="--c:#b5472e"></i>2024</span></div>
+          <div class="readout" id="demand-readout" aria-live="polite"></div>
+        </div>
+        <div class="card" id="q7">
+          <button type="button" class="sqlbtn" data-sql="hot" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this chart"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+          <h3>Hot days vs. matched normal days</h3>
+          <p class="sub">Highs of 90°F or more, compared with normal-weather days in the same year, month and weekday or weekend group.</p>
+          <div class="tiles" id="hot-tiles"></div>
+          <p class="threshold"><svg width="22" height="6" aria-hidden="true"><path d="M0 3h22" stroke="#16324f" stroke-width="2"/></svg>Our planning cutoff: +5%. It is not a City staffing rule.</p>
+        </div>
+      </div>
+
+      <details class="table-view">
+        <summary>Monthly requests citywide, by channel</summary>
+        <div class="scroll" id="city-table"></div>
+      </details>
+
+      <details class="table-view">
+        <summary>Other weather: snow, heavy rain and cold days</summary>
+        <div class="scroll" id="weather-table"></div>
+        <p class="note">Same matching on year, month and weekday or weekend, using Logan Airport observations. Volume compares requests per day. Late shares use only requests with a target. Snow: any measurable snowfall. Heavy rain: at least 0.5 inches of precipitation and no snow. Cold: a low of 20°F or below. A day can fall in more than one group.</p>
+      </details>
+
+      <div class="answers two">
+        <div class="answer v-no"><h3>Q6 · Did public requests peak in August or September both years?</h3><p><strong>No.</strong> Public requests peaked in August 2023 at 568.77 a day, then in April 2024 at 457.13. September 2024 averaged 440.10, about 4% below April. All channels together peaked in August 2023 and September 2024. The public peak shifted to spring, although April and September were close.</p></div>
+        <div class="answer v-no"><h3>Q7 · Was hot-day demand at least 5% higher in both years?</h3><p><strong>No.</strong> Hot days ran 6.6% above matched normal days in 2023 (five days) but only 0.9% in 2024 (twelve days). Across all 17, that is 1,080.5 requests a day against 1,052.9 expected, about 28 extra. Too small and too uneven to justify a standing summer staffing change.</p></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- recommendations -->
+  <section class="action" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">For Boston 311 supervisors</p><h2 id="next-title">Check field logs before moving crews</h2></div>
+        <div class="lead"><p>The records show where cases stayed open. They can’t show whether the work was done. These steps separate a real backlog from completed jobs that were never closed out.</p></div>
+      </div>
+      <ol class="steps">
+        <li><h3>Ask what changed in June 2024</h3><p>Check with Transportation whether parking dispatch or case-closing procedures changed around June 2024, when the overdue increase starts.</p></li>
+        <li><h3>Pull a sample of records</h3><p>Compare May and June records with a sample from July and November, using dispatch logs, work orders and closure dates.</p></li>
+        <li><h3>Sort what you find</h3><p>Flag jobs still pending, finished jobs with no recorded closure, and records that need more review. That split shows whether to adjust assignments or update completed work records.</p></li>
+        <li><h3>Start with three neighborhoods</h3><p>Hyde Park and West Roxbury are slow and often overdue. South Boston has the lowest overdue share but the highest count, at 2,212.</p></li>
+        <li><h3>Track the 30-day share</h3><p>Follow the share closed within 30 days for each new month of requests alongside the overdue count, so a new gap shows up early.</p></li>
+        <li><h3>Hold off on heat staffing</h3><p>Recheck public intake each month before changing shifts for summer or heat. Neither the seasonal peak nor the hot-day effect held across both years.</p></li>
+      </ol>
+      <div class="hero-actions next-actions"><button type="button" class="btn light" id="brief-print">Print a one-page ops brief</button><span class="note on-dark">Uses the filters and audit plan you have set on this page.</span></div>
+    </div>
+  </section>
+
+  <!-- audit planner -->
+  <section class="section" id="planner" aria-labelledby="planner-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Decision tool</p><h2 id="planner-title">Field-log audit planner</h2></div>
+        <div class="lead"><p>Which overdue parking records should Transportation pull first? Pick a lens and a sample size. The planner splits the sample in proportion to overdue open Parking Enforcement records (2024 openings, status on Sept. 18, 2026) and writes the BigQuery query that draws it.</p></div>
+      </div>
+      <div class="planner">
+        <div class="card planner-controls">
+          <fieldset class="lenses">
+            <legend>Lens</legend>
+            <label class="lens"><input type="radio" name="lens" value="spike" checked><span><b>Month opened</b><small>June–December 2024, starting with June, when the increase began</small></span></label>
+            <label class="lens"><input type="radio" name="lens" value="delay"><span><b>Delay and overdue share</b><small>Hyde Park 30.62% · 47.15 h; West Roxbury 30.53% · 72.96 h</small></span></label>
+            <label class="lens"><input type="radio" name="lens" value="volume"><span><b>Largest volume</b><small>South Boston has 2,212 overdue open records</small></span></label>
+          </fieldset>
+          <label class="slider" for="sample-size"><span>Records to review <output id="sample-out" for="sample-size">150</output></span>
+            <input type="range" id="sample-size" min="50" max="500" step="10" value="150"></label>
+          <p class="note">The site has counts, not case IDs. The query at right pulls the actual records from <code>case_outcomes</code>, the same view behind the dashboard.</p>
+        </div>
+        <div class="card planner-out" aria-live="polite">
+          <h3 id="plan-title"></h3>
+          <p class="sub" id="plan-sub"></p>
+          <div class="scroll" id="plan-table"></div>
+          <h4>Checklist for each record</h4>
+          <ol class="checklist" id="plan-checklist"></ol>
+          <details class="sql"><summary>BigQuery to draw this sample</summary><pre><code id="plan-sql"></code></pre></details>
+          <div class="hero-actions"><button type="button" class="btn solid" id="plan-copy">Copy plan</button><span class="copied" id="plan-copied" role="status"></span></div>
+        </div>
+      </div>
+
+      <div class="card whatif" id="whatif">
+        <button type="button" class="sqlbtn" data-sql="whatif" aria-haspopup="dialog" aria-controls="sqlx" aria-label="Inspect the SQL and denominator for this scenario"><span aria-hidden="true">&lt;/&gt;</span> SQL</button>
+        <p class="kicker">What if</p>
+        <h3>How much of the backlog could be paperwork?</h3>
+        <p class="sub">The records show a case as open until someone closes it in 311. Move the slider to see how the June–December 2024 parking backlog would split if some of those jobs were already done in the field.</p>
+        <label class="slider whatif-slider" for="gap-pct">
+          <span class="whatif-q">If <output id="gap-out" for="gap-pct">0%</output> of the <b id="gap-base"></b> Parking Enforcement records from June–December 2024 that are still open past their target were actually resolved in the field without a 311 closure timestamp…</span>
+          <input type="range" id="gap-pct" min="0" max="100" step="5" value="0" aria-describedby="whatif-note">
+          <span class="ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></span>
+        </label>
+        <div class="split" id="gap-bar"></div>
+        <div class="whatif-stats" id="gap-stats" aria-live="polite"></div>
+        <p class="note" id="whatif-note">This is a scenario, not a finding. The 311 records can’t show how many of these jobs were finished. The field-log audit above is how to measure it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- dashboards -->
+  <section class="section" id="dashboards" aria-labelledby="dash-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Tableau</p><h2 id="dash-title">The Tableau dashboards</h2></div>
+        <div class="lead"><p>Two pages and seven charts, built from the BigQuery views <code>monthly_service</code> and <code>parking_by_area</code>. Both views come from <code>v_311_clean</code> through <code>case_outcomes</code>, so the dashboard totals match the notebook and this page.</p></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Dashboard pages">
+        <button type="button" role="tab" id="tab-1" data-page="1" aria-selected="true" aria-controls="dash-panel">Page 1 · Backlog growth</button>
+        <button type="button" role="tab" id="tab-2" data-page="2" aria-selected="false" aria-controls="dash-panel" tabindex="-1">Page 2 · Neighborhoods</button>
+      </div>
+      <div class="dash-viewer" id="dash-panel" role="tabpanel" aria-labelledby="tab-1">
+        <div class="stage" id="dash-stage"></div>
+        <div class="dash-meta" id="dash-meta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- notebook and methods -->
+  <section class="section alt" id="notebook" aria-labelledby="nb-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">How we did it</p><h2 id="nb-title">Notebook, data and methods</h2></div>
+        <div class="lead"><p>Every number on this page comes from our BigQuery notebook (project <code>ba777-apr</code>) and matches its saved outputs. Read it here with all SQL, tables and charts, or download the original.</p>
+          <div class="hero-actions" style="margin-top:16px"><a class="btn solid" href="notebook.html">Read the full notebook</a><a class="btn" href="https://b08-boston-311-delays.vercel.app/files/B08-Patterns-in-Boston-311-Service-Delays.ipynb" download>Download .ipynb</a></div></div>
+      </div>
+
+      <div class="method-grid">
+        <figure style="margin:0">
+          <div class="er"><button type="button" id="er-open" aria-label="Enlarge the entity relationship diagram"><img src="assets/img/er-diagram.png" width="2432" height="1504" alt="Entity relationship diagram. One weather date links to many opening dates. Each cleaned case has one outcome row."></button></div>
+          <figcaption class="figcap"><b>Click to enlarge.</b> Entity relationship diagram. The 2023 and 2024 City files stack by column name. Each case joins to one Logan weather row on <code>open_date = weather_date</code>, and the cleaned case view and the outcome view share <code>case_enquiry_id</code>.</figcaption>
+        </figure>
+        <div>
+          <h3>Data</h3>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Dataset</th><th>Rows</th><th>Columns</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://data.boston.gov/dataset/311-service-requests">311 Service Requests, 2023</a></td><td>307,791</td><td>30</td></tr>
+                <tr><td><a href="https://data.boston.gov/dataset/311-service-requests">311 Service Requests, 2024</a></td><td>306,756</td><td>30</td></tr>
+                <tr><td><a href="https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:USW00014739/detail">NOAA daily weather, Boston Logan</a></td><td>731</td><td>44</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">City of Boston via Analyze Boston (ODC PDDL); NOAA NCEI GHCN-Daily, station USW00014739. We dropped the 2024 export’s extra <code>_id</code> column and one test record, leaving 614,546 cases.</p>
+
+          <h3 style="margin-top:28px">Three measures</h3>
+          <ul>
+            <li><strong>On time</strong> <button type="button" class="info" data-def="ontime" aria-label="How the on-time rate is counted">?</button> closed by the City target date. Denominator: requests with a target.</li>
+            <li><strong>Overdue open</strong> <button type="button" class="info" data-def="overdue" aria-label="How overdue open is counted">?</button> still open after the target date at the end of September 18, 2026. Requests with no target are never overdue.</li>
+            <li><strong>Recorded closure within 30 days</strong> <button type="button" class="info" data-def="thirty" aria-label="How the 30-day closure share is counted">?</button> closed within exactly 30 days of opening. Denominator: every request, including open ones and ones without a target.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Limits we kept in mind</h3>
+          <p>The 2023 requests had a full extra year to close by the snapshot date. We handled that by comparing the first 30 days separately, keeping open cases out of closure medians and using only cases with a target for on-time rates. A recorded closure tells us when the file was closed, not when the work was done.</p>
+          <p>Inconsistent neighborhood names and the citywide “Boston” label could distort rankings, so we combined equivalent names and only compared areas with enough cases. One Logan station stands in for the whole city, and 17 hot days over two years is thin evidence for a staffing decision.</p>
+        </div>
+        <div>
+          <h3>Sources</h3>
+          <ul class="sources">
+            <li>City of Boston, Boston 311, via Analyze Boston. <a href="https://data.boston.gov/dataset/311-service-requests">311 Service Requests, 2023 and 2024</a> (data.boston.gov, ODC PDDL).</li>
+            <li>NOAA National Centers for Environmental Information, GHCN-Daily. <a href="https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND:USW00014739/detail">Daily Summaries, Boston Logan International Airport (USW00014739)</a>.</li>
+            <li>City of Boston, Analyze Boston. October 28, 2025 notice on the 311 dataset about the move to a new 311 system: <a href="https://statnorth.us/data/311-service-requests-adirjk#about-this-dataset">mirrored copy</a> and <a href="https://docs.google.com/document/d/e/2PACX-1vRwAs48Ou0txiw1NPudex752jfa34MvoBwlT2WlTf_aTVLcIsXsV4Pzdm4xBrEeYMszrUZyN-IRZG2_/pub">transition guide</a>.</li>
+            <li>Full reference list in the <a href="notebook.html#10.-References">notebook</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Boston 311 Service Delays, 2023–2024</strong>
+      <p style="margin:0">Team B08: Almira Lazim, Ashwin Pillanda Ravindra, Eldo Bonadio Placido, Ting-Hui Chu (Judy) and Zoya Salman.</p>
+      <small>BA777 Business Analytics Toolbox · Boston University · Fall 2026</small>
+    </div>
+    <div>
+      <small>Student project. Not affiliated with the City of Boston or Boston 311. Data from the City of Boston (Analyze Boston) and NOAA NCEI.</small>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<div class="defpop" id="defpop" role="dialog" aria-label="Definition" hidden></div>
+<dialog id="zoom"><form method="dialog"><button class="btn solid" type="submit">Close</button></form><img alt=""></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="story" id="story" aria-label="Presenter steps" hidden>
+  <button type="button" class="story-arrow" data-dir="-1" aria-label="Previous step">←</button>
+  <ol>
+    <li><button type="button" data-step="0"><span class="n">1</span><span class="t">Flat volume</span></button></li>
+    <li><button type="button" data-step="1"><span class="n">2</span><span class="t">June–Dec surge</span></button></li>
+    <li><button type="button" data-step="2"><span class="n">3</span><span class="t">Neighborhood paradox</span></button></li>
+    <li><button type="button" data-step="3"><span class="n">4</span><span class="t">Audit plan</span></button></li>
+  </ol>
+  <button type="button" class="story-arrow" data-dir="1" aria-label="Next step">→</button>
+  <button type="button" class="story-exit" id="story-exit">Exit <kbd>P</kbd></button>
+</nav>
+
+<dialog id="cmdk" class="cmdk" aria-label="Search the page">
+  <div class="cmdk-box">
+    <div class="cmdk-field">
+      <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="cmdk-q" type="text" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-label="Search areas, request types, questions and tools" placeholder="Jump to an area, request type, question or tool" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="cmdk-list" role="listbox" aria-label="Results"></ul>
+    <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>P</kbd> presenter mode</span></p>
+  </div>
+</dialog>
+
+<dialog id="sqlx" class="drawer" aria-labelledby="sqlx-title">
+  <div class="drawer-head">
+    <div><p class="kicker">Where this number comes from</p><h2 id="sqlx-title">SQL and denominators</h2></div>
+    <button type="button" class="drawer-close" aria-label="Close">×</button>
+  </div>
+  <div class="drawer-body" id="sqlx-body"></div>
+</dialog>
+
+<section class="print-brief" id="print-brief" aria-hidden="true"></section>
+</body>
+</html>

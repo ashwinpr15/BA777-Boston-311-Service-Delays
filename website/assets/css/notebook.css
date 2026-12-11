@@ -1,0 +1,94 @@
+/* notebook.html: the team notebook rendered in the site's style */
+.nb-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; padding-top: 40px; padding-bottom: 80px; }
+.nb-toc { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; font-size: 14px; }
+.nb-toc ol { list-style: none; margin: 8px 0 0; padding: 0; border-left: 2px solid var(--rule); }
+.nb-toc li a { display: block; padding: 5px 0 5px 12px; color: var(--ink-2); text-decoration: none; line-height: 1.35; }
+.nb-toc li a:hover { color: var(--brick); }
+.nb-note { color: var(--ink-3); font-size: 13px; margin-top: 18px; }
+
+.nb { min-width: 0; font-size: 17px; color: var(--ink-2); }
+.nb .cell { margin: 0 0 18px; }
+.nb h1 { font: 700 clamp(32px, 4.2vw, 48px)/1.08 var(--serif); color: var(--navy); margin: 0 0 18px; letter-spacing: -0.01em; }
+.nb h2 { font: 700 30px/1.15 var(--serif); color: var(--navy); margin: 40px 0 14px; padding-top: 22px; border-top: 1px solid var(--rule); scroll-margin-top: 90px; }
+.nb h3 { font: 600 20px/1.3 var(--sans); color: var(--ink); margin: 28px 0 10px; scroll-margin-top: 90px; }
+.nb h4 { font: 600 17px/1.3 var(--sans); color: var(--ink); margin: 20px 0 8px; }
+.nb .anchor-link { margin-left: 6px; color: var(--mark-grey); text-decoration: none; font-size: 0.7em; opacity: 0; }
+.nb h2:hover .anchor-link, .nb h3:hover .anchor-link { opacity: 1; }
+.nb p, .nb li { line-height: 1.65; }
+.nb strong { color: var(--ink); }
+.nb a { color: var(--navy); }
+.nb img { max-width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.nb blockquote { margin: 16px 0; padding: 4px 18px; border-left: 3px solid var(--brick); background: var(--paper-2); }
+
+/* code */
+.nb .code_cell .input_area { margin: 8px 0 6px; }
+.nb .highlight { background: #f8f5ee; border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; overflow-x: auto; }
+.nb .highlight pre { margin: 0; font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #23384c; white-space: pre; }
+.nb code { font: 0.88em ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: var(--paper-2); padding: 1px 5px; border-radius: 3px; }
+.nb pre code { background: none; padding: 0; }
+.nb .output_area pre { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink-2); background: #fff; border: 1px solid var(--grid); border-radius: 6px; padding: 10px 12px; overflow-x: auto; margin: 0; }
+.nb .output_area { margin: 4px 0 10px; }
+
+/* tables (markdown and pandas) */
+.nb table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin: 12px 0; }
+.nb th, .nb td { padding: 7px 10px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+.nb thead th { color: var(--ink); font-weight: 600; border-bottom: 1px solid #cfc5b3; background: var(--paper-2); }
+.nb .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--grid); border-radius: 6px; }
+.nb .table-wrap table { margin: 0; width: 100%; }
+.nb .table-wrap td, .nb .table-wrap th { white-space: nowrap; }
+.nb .table-wrap tbody th { color: var(--ink-3); font-weight: 400; }
+
+
+@media (max-width: 900px) {
+  .nb-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .nb-toc { position: static; max-height: none; }
+  .nb-toc ol { columns: 2; column-gap: 18px; }
+}
+@media (max-width: 560px) {
+  .nb-toc ol { columns: 1; }
+  .nb { font-size: 16px; }
+  .nb h2 { font-size: 25px; }
+}
+@media print {
+  .nb-toc, .site-header { display: none; }
+  .nb-layout { display: block; }
+}
+.nb table { display: block; max-width: 100%; overflow-x: auto; }
+.nb .table-wrap table { display: table; }
+.nb details.code-fold { margin: 8px 0 6px; }
+.nb details.code-fold > summary { cursor: pointer; font: 600 14px/1 var(--sans); color: var(--navy); padding: 10px 12px; background: #f8f5ee; border: 1px solid var(--rule); border-radius: 6px; list-style-position: inside; }
+.nb details.code-fold[open] > summary { border-radius: 6px 6px 0 0; border-bottom: 0; }
+.nb details.code-fold[open] .highlight { border-radius: 0 0 6px 6px; }
+.nb details.code-fold .input_area { margin: 0; }
+
+/* sticky bar: the way back and the download stay in reach at every width */
+.nb-back { margin-left: auto; font: 600 15px/1 var(--sans); color: var(--navy); text-decoration: none; padding: 10px 14px; border-radius: 999px; white-space: nowrap; }
+.nb-back:hover { background: var(--paper-2); color: var(--brick); }
+.nb-page .header-cta { display: inline-flex; }
+@media (max-width: 640px) {
+  .nb-page .brand-text { display: none; }
+  .nb-page .site-header .wrap { gap: 10px; }
+  .nb-page .header-cta { padding: 9px 12px; font-size: 14px; }
+  .nb-back { padding: 9px 6px; font-size: 14.5px; }
+}
+
+/* markdown tables wrap their text; output tables keep one line per cell */
+.nb .table-wrap { margin: 12px 0; }
+.nb .table-wrap.md td, .nb .table-wrap.md th { white-space: normal; min-width: 8em; }
+.nb .table-wrap.md td:first-child, .nb .table-wrap.md th:first-child { min-width: 0; }
+
+/* the highlighter tags built-ins such as print() and str() with class "nb", the same class as the
+   notebook column, so they picked up its 17px size inside 13px code: keep them at code size */
+.nb .highlight .nb, .nb pre .nb { font-size: inherit; }
+
+/* same paper and ledger finish as the main page */
+@media screen {
+  .nb h2 { background: linear-gradient(var(--rule), var(--rule)) 0 2px / 100% 1px no-repeat; }
+  .nb .highlight, .nb .output_area pre, .nb details.code-fold > summary { border-color: var(--hairline); }
+  .nb .highlight { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+  .nb .table-wrap { border-color: var(--hairline); box-shadow: 0 1px 2px rgba(22, 50, 79, 0.04), 0 16px 30px -24px rgba(70, 50, 22, 0.28); }
+  .nb thead th { background: var(--ledger-head); border-bottom-color: #c9bda6; }
+  .nb tbody tr:hover > * { background: var(--ledger-hover); }
+  .nb img { border-color: var(--hairline); box-shadow: 0 1px 2px rgba(22, 50, 79, 0.05), 0 18px 34px -26px rgba(70, 50, 22, 0.3); }
+  .nb blockquote { border-radius: 0 6px 6px 0; }
+}
