@@ -40,6 +40,6 @@ Pick a sample size to see how many June–December records to review from each o
 
 The analysis uses [Analyze Boston 311 Service Requests](https://data.boston.gov/dataset/311-service-requests) and [NOAA daily summaries for Boston Logan Airport](https://www.ncei.noaa.gov/access/search/data-search/daily-summaries?stations=USW00014739).
 
-**Team B08 · BA777, Boston University**
+**Team B08 · BA777, Boston University Questrom School of Business**
 
 Almira Lazim, Ashwin Pillanda Ravindra, Eldo Bonadio Placido, Ting-Hui Chu (Judy), and Zoya Salman.
